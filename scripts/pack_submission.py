@@ -6,7 +6,7 @@ import zipfile
 BASE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOP = "第13组_智联新媒体运营_分类器建模与评测"
 OUT = os.path.join(BASE, TOP + ".zip")
-EXCLUDE_DIRS = {"__pycache__", ".venv", "node_modules", "blind_evidence"}
+EXCLUDE_DIRS = {"__pycache__", ".venv", "node_modules", ".git"}
 EXCLUDE_FILES = {"_probe.jsonl", "zp_verify.png", "zp_after_click.png"}
 
 count = 0
