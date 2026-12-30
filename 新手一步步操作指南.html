@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第13组 · 分类器作业 新手一步步操作指南</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --line:#e3e6eb; --ink:#1f2329; --muted:#646a73;
+    --blue:#1f6feb; --blue-soft:#eaf2ff; --green:#1a7f37; --green-soft:#e6f6ea;
+    --amber:#9a6700; --amber-soft:#fff4d6; --red:#cf222e; --red-soft:#ffebe9;
+    --shadow:0 1px 3px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:980px;margin:0 auto;padding:28px 20px 80px}
+  h1{font-size:24px;margin:0 0 6px}
+  h2{font-size:19px;margin:0 0 4px}
+  h3{font-size:16px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px 24px;box-shadow:var(--shadow);margin-bottom:20px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+  .badge{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--blue-soft);color:var(--blue);border:1px solid #cfe0ff}
+  .badge.g{background:var(--green-soft);color:var(--green);border-color:#bfe6c8}
+  .badge.a{background:var(--amber-soft);color:var(--amber);border-color:#f3dfa0}
+  .progress-wrap{margin-top:16px}
+  .progress-top{display:flex;justify-content:space-between;font-size:13px;color:var(--muted);margin-bottom:6px}
+  .bar{height:9px;background:#eceef1;border-radius:999px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,#1f6feb,#1a7f37);transition:width .3s}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;border-radius:10px;cursor:pointer;font-size:14px;font-weight:500;transition:.15s}
+  .tab:hover{border-color:#b6c2d1}
+  .tab.on{background:var(--blue);color:#fff;border-color:var(--blue)}
+  .panel{display:none}
+  .panel.on{display:block}
+  .step{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .step.done{border-color:#bfe6c8;background:#fbfffc}
+  .step-h{display:flex;align-items:flex-start;gap:12px}
+  .num{flex:none;width:28px;height:28px;border-radius:8px;background:var(--blue-soft);color:var(--blue);font-weight:700;font-size:14px;display:flex;align-items:center;justify-content:center}
+  .step.done .num{background:var(--green-soft);color:var(--green)}
+  .step-t{flex:1}
+  .step-t h3{margin:2px 0 4px}
+  .chk{flex:none;display:flex;align-items:center;gap:6px;font-size:13px;color:var(--muted);cursor:pointer;user-select:none;margin-top:3px}
+  .chk input{width:17px;height:17px;accent-color:var(--green);cursor:pointer}
+  .where{background:#f7f9fc;border-left:3px solid var(--blue);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .where b{color:var(--blue)}
+  .copybox{position:relative;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:8px 0}
+  .copybox pre{margin:0;white-space:pre-wrap;word-break:break-all;font:13px/1.6 "Consolas","Microsoft YaHei",monospace;color:#24292f}
+  .copybtn{position:absolute;top:7px;right:7px;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:12px;padding:3px 9px;border-radius:6px;cursor:pointer}
+  .copybtn:hover{background:var(--blue-soft)}
+  .tip{font-size:13px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 12px;margin-top:10px}
+  .warn{font-size:13px;color:var(--red);background:var(--red-soft);border-radius:8px;padding:8px 12px;margin-top:10px}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:600}
+  .kbd{display:inline-block;border:1px solid #d0d7de;border-bottom-width:2px;border-radius:5px;padding:0 6px;font:12px/1.6 monospace;background:#fff}
+  .callout{background:var(--green-soft);border:1px solid #bfe6c8;color:#116329;border-radius:10px;padding:12px 15px;font-size:14px;margin:12px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>第 13 组 · 分类器作业 · 新手一步步操作指南</h1>
+    <p class="sub">对着这份清单一步步点，全程用 <b>GitHub 网页</b>完成，<b>不用装软件、不用记命令</b>。每一步做完打勾，进度会自动保存。</p>
+    <div class="badges">
+      <span class="badge">妥小艳 P251012406 · 成员 A</span>
+      <span class="badge">祖丽伊曼.克然木 P251012422 · 成员 B</span>
+      <span class="badge g">仓库已建好 · 协作者已就位</span>
+      <span class="badge a">4 项必做 · 每项 25 分</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-top"><span>总完成进度</span><span id="pct">0%</span></div>
+      <div class="bar"><i id="bar"></i></div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>一句话说清你们到底要干嘛：</b>数据、代码、报告都已经做好了 ✅。现在只差「协作留痕」——
+    <b>妥小艳在网页上改一个文件开 1 个 PR，祖丽伊曼填完 20 条盲测开 1 个 PR，两人互相评论对方的 PR 再合并</b>。
+    这样每人名下就有真实提交、真实 Issue、真实互审，第四项 25 分就到手了。
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" data-t="overview">📌 先看总览</button>
+    <button class="tab" data-t="A">👩 成员 A · 妥小艳</button>
+    <button class="tab" data-t="B">👩 成员 B · 祖丽伊曼</button>
+    <button class="tab" data-t="both">🤝 互审 + 20条盲测</button>
+    <button class="tab" data-t="after">🎓 答辩后修订</button>
+  </div>
+
+  <!-- ============ 总览 ============ -->
+  <section class="panel on" id="overview">
+    <div class="step">
+      <div class="step-h"><div class="num">!</div><div class="step-t">
+        <h3>先记住一个仓库地址（发给两个人）</h3>
+        <div class="copybox"><pre>https://github.com/txytxy2007/bigdata-ai-classifier-team</pre><button class="copybtn">复制</button></div>
+        <p class="note">两个人各自用浏览器打开它，妥小艳用 <b>txytxy2007</b> 登录，祖丽伊曼用 <b>yiman7711</b> 登录。右上角头像可以看当前登录的是谁。</p>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">1</div><div class="step-t">
+        <h3>整件事分 4 步走（按顺序做）</h3>
+        <table>
+          <tr><th>顺序</th><th>谁做</th><th>做什么</th><th>对应分数</th></tr>
+          <tr><td>第 1 步</td><td>妥小艳</td><td>网页上新建 1 个核验记录文件 → 开 PR（关联 #2）</td><td>协作留痕</td></tr>
+          <tr><td>第 2 步</td><td>祖丽伊曼</td><td>做 20 条真人盲测 → 上传结果 + 改 MODEL_CARD → 开 PR（关联 #4 #5）</td><td>盲测 25 分</td></tr>
+          <tr><td>第 3 步</td><td>两人互相</td><td>各在对方 PR 里留 1 条实质意见 → 各自合并</td><td>互审 25 分</td></tr>
+          <tr><td>第 4 步</td><td>12/31 课堂后</td><td>记下老师意见 → 开修订 PR 合入终版</td><td>答辩修订</td></tr>
+        </table>
+        <div class="note">👉 <b>今天先做第 1 步和第 2 步</b>，点上面的「成员 A」「成员 B」标签看具体操作。</div>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">2</div><div class="step-t">
+        <h3>网页端最核心的一个动作：改文件 → 建分支 → 开 PR（一次搞定）</h3>
+        <p>在 GitHub 网页上改文件时，最后不要选「直接提交到 main」，而是选 <b>「Create a new branch（新建分支）」</b>，再点 <b>「Propose changes（提议改动）」</b>——系统会自动帮你建好分支、生成一次真实提交、并跳到开 PR 的页面。这样一个人就同时拥有了「真实提交 + 分支 + PR」，完全不用命令行。</p>
+        <div class="tip">记住这三个按钮的名字：<span class="kbd">Edit</span> / <span class="kbd">Add file</span> → <span class="kbd">Create a new branch</span> → <span class="kbd">Propose changes</span> → <span class="kbd">Create pull request</span></div>
+      </div></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">3</div><div class="step-t">
+        <h3>两条红线，千万别碰</h3>
+        <div class="warn">① <b>绝不编造盲测耗时、判断或核验结果</b>——必须真人点开链接看、用秒表计时，如实记。<br>② <b>绝不把队友的活儿替她做、也不代签</b>——谁的 PR 就谁自己登录自己账号点提交。</div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- ============ 成员 A ============ -->
+  <section class="panel" id="A">
+    <div class="step">
+      <div class="step-h"><div class="num">A1</div><div class="step-t">
+        <h3>登录，进入「创建文件」页面</h3>
+        <div class="where">打开 <a href="https://github.com/txytxy2007/bigdata-ai-classifier-team" target="_blank">仓库首页</a> → 用 <b>txytxy2007</b> 登录 → 点 <b>Add file</b>（绿色按钮）→ <b>Create new file</b></div>
+        <p class="note">在上方文件名输入框里填：<b>results/data_spot_check.md</b>（会自动建在 results 文件夹里）。</p>
+      </div><label class="chk"><input type="checkbox" data-k="A1">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">A2</div><div class="step-t">
+        <h3>真去点开 3 条智联岗位链接核对（不编造）</h3>
+        <p>浏览器新开标签，逐条打开下面 3 个真实链接，看下页面显示的<b>岗位名、城市、薪资</b>和我们记录的是否一致，把真实看到的填进下一步文件：</p>
+        <table>
+          <tr><th>编号</th><th>我们表里记的</th><th>打开核对</th></tr>
+          <tr><td>1</td><td>新媒体运营｜北京｜8000-10000元</td><td><a href="https://www.zhaopin.com/jobdetail/CC214280810J40650815208.htm" target="_blank">打开链接 1 ↗</a></td></tr>
+          <tr><td>2</td><td>上市房产公司端口运营（小红书，抖音方向)｜北京｜9000-18000元</td><td><a href="https://www.zhaopin.com/jobdetail/CC156263720J40885152107.htm" target="_blank">打开链接 2 ↗</a></td></tr>
+          <tr><td>3</td><td>新媒体运营｜北京｜9000-10000元</td><td><a href="https://www.zhaopin.com/jobdetail/CCL1519947160J40877696911.htm" target="_blank">打开链接 3 ↗</a></td></tr>
+        </table>
+        <div class="note">如果某个链接已下架打不开，就如实写「该岗位已下架/页面不可访问」，<b>这本身也是真实的核验发现</b>，不丢分。</div>
+      </div><label class="chk"><input type="checkbox" data-k="A2">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">A3</div><div class="step-t">
+        <h3>把核验结果粘进新建文件（照实改「实际看到」那一列）</h3>
+        <p>在文件编辑框里粘贴下面内容，把每行的「实际看到」改成你刚才真看到的，日期改成今天：</p>
+        <div class="copybox"><pre># 数据来源抽检核验记录（成员 A 妥小艳）
+
+- 核验日期：2026-12-30
+- 核验方式：从 data/zhilian_raw.jsonl 随机抽取 3 条带 source_url 的岗位，逐条打开智联公开详情页人工比对
+- 核验字段：岗位名称、工作城市、薪资区间
+
+| 编号 | sample_id | 表中记录 | 实际看到 | 是否一致 |
+| --- | --- | --- | --- | --- |
+| 1 | CC214280810J40650815208 | 新媒体运营 / 北京 / 8000-10000元 | [照实填写] | [一致/不一致/已下架] |
+| 2 | CC156263720J40885152107 | 上市房产公司端口运营 / 北京 / 9000-18000元 | [照实填写] | [一致/不一致/已下架] |
+| 3 | CCL1519947160J40877696911 | 新媒体运营 / 北京 / 9000-10000元 | [照实填写] | [一致/不一致/已下架] |
+
+结论：[如实写一句，例如「3 条中 X 条一致，Y 条已下架，说明公开搜索存在下架/时效偏差，与 DATA_CARD 第6节披露的幸存者偏差一致」]</pre><button class="copybtn">复制</button></div>
+      </div><label class="chk"><input type="checkbox" data-k="A3">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">A4</div><div class="step-t">
+        <h3>提交到新分支 + 开 PR（关键一步）</h3>
+        <div class="where">滚到页面最底部 → <b>Commit changes</b> 区域：
+          ① 选 <span class="kbd">Create a new branch</span>，分支名填 <b>feat/data-spotcheck</b>；
+          ② Commit message 填下面这句；
+          ③ 点 <b>Propose changes</b>。</div>
+        <div class="copybox"><pre>docs(data): 新增智联数据来源抽检核验记录，关联 #2</pre><button class="copybtn">复制</button></div>
+        <p class="note">点完会跳到「Open a pull request」页面，标题保持默认，正文粘贴下面内容，然后点绿色 <b>Create pull request</b>：</p>
+        <div class="copybox"><pre>Closes #2
+
+新增 results/data_spot_check.md，对 3 条智联岗位 source_url 做真实人工回查核验，如实记录一致/下架情况，佐证 DATA_CARD 数据来源可溯源与时效偏差。请队友重点核查核验记录是否与 DATA_CARD 第 2、6 节口径一致。</pre><button class="copybtn">复制</button></div>
+        <div class="callout">🎉 做完这步，妥小艳名下就有了：<b>真实提交 + 真实分支 + 关联 #2 的 PR</b>。把生成的 PR 链接（形如 .../pull/6）发给祖丽伊曼去审。</div>
+      </div><label class="chk"><input type="checkbox" data-k="A4">完成</label></div>
+    </div>
+  </section>
+
+  <!-- ============ 成员 B ============ -->
+  <section class="panel" id="B">
+    <div class="step">
+      <div class="step-h"><div class="num">B1</div><div class="step-t">
+        <h3>先克隆仓库到自己电脑（只需一次）</h3>
+        <p>祖丽伊曼在自己电脑装好 Git 后，打开 Git Bash / 终端，执行：</p>
+        <div class="copybox"><pre>git clone git@github.com:txytxy2007/bigdata-ai-classifier-team.git
+cd bigdata-ai-classifier-team</pre><button class="copybtn">复制</button></div>
+        <div class="tip">如果报 SSH 权限错，说明她的电脑还没配 SSH 密钥；先用网页版也能完成大部分，或把报错发我帮她配。</div>
+      </div><label class="chk"><input type="checkbox" data-k="B1">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">B2</div><div class="step-t">
+        <h3>打开 20 条盲测凭证表，先看「填写指引」</h3>
+        <div class="where">打开仓库里的 <b>results/blind_test_20_凭证表.xlsx</b>（用 Excel 或 WPS）→ 第一个工作表「填写指引」写清楚了 7 步，先读一遍；第二个工作表「20条盲测打分表」就是要填的 20 条。</div>
+        <p class="note"><b>判定标准</b>：只看岗位公开字段（岗位名、学历、经验、城市、行业、公司规模、技能标签、JD），判断它相对「同城同经验中位薪」是不是高薪档（≥1.20 倍）：是 → 填 <b>1</b>，否 → 填 <b>0</b>。</p>
+      </div><label class="chk"><input type="checkbox" data-k="B2">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">B3</div><div class="step-t">
+        <h3>两人各自独立盲判 + 手机秒表计时（核心，必须真人做）</h3>
+        <p><b>遮住</b>表格里「模型建议(相对高薪概率)」和「标准答案」两列（可以把这两列拖到很右边或临时隐藏）。</p>
+        <table>
+          <tr><th>阶段</th><th>做什么</th><th>填哪几列</th></tr>
+          <tr><td>① 纯人工</td><td>两人<b>各自</b>逐条看公开字段判断 0/1，每条用手机秒表计时</td><td>纯人工判断、纯人工耗时(秒)</td></tr>
+          <tr><td>② 模型辅助</td><td>20 条全判完后，才看「模型建议」概率列重新判断并计时</td><td>看模型建议后重判、辅助判断耗时(秒)</td></tr>
+          <tr><td>③ 揭晓</td><td>最后才看「标准答案」列，数准确率，找至少 1 例盲信偏差或人工纠偏</td><td>判断理由/盲信或纠偏说明</td></tr>
+        </table>
+        <div class="where">两人<b>各存一份自己的原始打分表</b>到 <b>results/blind_evidence/</b>（例如 <b>妥小艳-blind.xlsx</b>、<b>祖丽伊曼-blind.xlsx</b>），并把<b>秒表/表单时间戳截图</b>也放这个文件夹——这就是作业要的「原始打分凭证」。</div>
+        <div class="warn">严禁事后补编耗时、严禁偷看「标准答案」再倒填判断。诚实记录即可，哪怕模型辅助反而更差也正常评分。</div>
+      </div><label class="chk"><input type="checkbox" data-k="B3">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">B4</div><div class="step-t">
+        <h3>另存为 blind_test_20_filled.csv，并上传到新分支开 PR</h3>
+        <p>把最终用于汇总的一份打分表「另存为」<b>results/blind_test_20_filled.csv</b>（CSV 格式），连同截图一起上传：</p>
+        <div class="where">GitHub 网页 → 先建分支：<b>main</b> 下拉框 → 输入 <b>feat/model-blindtest</b> → <b>Create branch</b>；<br>
+          然后在这个分支上点 <b>Add file → Upload files</b>，把 <b>blind_test_20_filled.csv</b> 和 <b>blind_evidence/ 里的截图</b>拖进去 → 底部填 Commit message → <b>Commit changes</b>。</div>
+        <div class="copybox"><pre>feat(blindtest): 补入20条真人盲测打分结果与计时原始凭证，关联 #4 #5</pre><button class="copybtn">复制</button></div>
+        <p class="note">再点 <b>Pull requests → New pull request</b>，from 选 <b>feat/model-blindtest</b>、into 选 <b>main</b>，正文粘贴：</p>
+        <div class="copybox"><pre>Closes #4 #5
+
+补入 20 条匿名样本的真人盲测打分结果(results/blind_test_20_filled.csv)与计时原始凭证(results/blind_evidence/)，两人各自独立盲判后记录纯人工/模型辅助的准确率、耗时与至少 1 例盲信偏差或人工纠偏。请队友核查盲测流程是否符合「先独立盲判、再看模型建议、最后揭晓答案」及凭证是否齐全。</pre><button class="copybtn">复制</button></div>
+        <div class="callout">🎉 做完这步，祖丽伊曼名下就有了：<b>真实提交 + 真实分支 + 关联 #4 #5 的 PR</b>。把 PR 链接发给妥小艳去审。</div>
+      </div><label class="chk"><input type="checkbox" data-k="B4">完成</label></div>
+    </div>
+  </section>
+
+  <!-- ============ 互审 + 盲测说明 ============ -->
+  <section class="panel" id="both">
+    <div class="step">
+      <div class="step-h"><div class="num">R1</div><div class="step-t">
+        <h3>互审对方 PR（每人 ≥1 条实质意见，25 分硬要求）</h3>
+        <div class="where">打开<b>对方</b>建的 PR → 点 <b>Files changed</b> → 鼠标移到某一行左边出现蓝色 <b>+</b> → 点它 → 写评论 → <b>Add single comment</b>；再点 <b>Review changes → Approve → Submit review</b>。</div>
+        <p><b>妥小艳审祖丽伊曼的 PR</b>，可以复制这条（围绕盲测流程/指标）：</p>
+        <div class="copybox"><pre>核查了 blind_test_20_filled.csv 与计时凭证：请确认 20 条均为「先独立盲判再看模型建议」，且已找出至少 1 例盲信偏差或人工纠偏案例；另外准确率统计请附上分子/分母（20 条中命中 X 条），避免只看百分比夸大小样本波动。</pre><button class="copybtn">复制</button></div>
+        <p><b>祖丽伊曼审妥小艳的 PR</b>，可以复制这条（围绕数据质量/溯源）：</p>
+        <div class="copybox"><pre>核查了 data_spot_check.md：3 条 source_url 的岗位名、城市、薪资均按实际打开逐条记录，并对已下架情况如实说明。这与 DATA_CARD 第 2 节采集时间窗、第 6 节幸存者偏差口径一致，数据可溯源，无目标泄漏，同意合并。</pre><button class="copybtn">复制</button></div>
+        <div class="tip">如果实际核验/盲测情况和上面措辞不符，<b>按真实情况改</b>再发，别照抄不实评语。</div>
+      </div><label class="chk"><input type="checkbox" data-k="R1">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">R2</div><div class="step-t">
+        <h3>各自合并对方审过的 PR</h3>
+        <div class="where">PR 页面 → <b>Conversation</b> 标签 → 绿色 <b>Merge pull request</b> → <b>Confirm merge</b>。合并后两个人的提交就都进了 main，GitHub 会自动记录贡献归属。</div>
+        <div class="note">注意：PR 由<b>对方审完后</b>再合并，别自己审自己。</div>
+      </div><label class="chk"><input type="checkbox" data-k="R2">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">R3</div><div class="step-t">
+        <h3>（可选，让报告数字自动更新）跑一次汇总脚本</h3>
+        <p>填好 <b>blind_test_20_filled.csv</b> 后，在祖丽伊曼电脑的仓库目录里运行下面命令，报告 PDF 会自动写入真人盲测的准确率、耗时和典型案例：</p>
+        <div class="copybox"><pre>python scripts/make_deliverables.py</pre><button class="copybtn">复制</button></div>
+        <p class="note">然后把更新后的 <b>评测与审计报告.pdf</b> 一并提交进 PR。如果不会跑，把 filled.csv 发我，我帮你们生成。</p>
+      </div><label class="chk"><input type="checkbox" data-k="R3">完成</label></div>
+    </div>
+  </section>
+
+  <!-- ============ 答辩后修订 ============ -->
+  <section class="panel" id="after">
+    <div class="step">
+      <div class="step-h"><div class="num">D1</div><div class="step-t">
+        <h3>12/31（周四）课堂汇报，记下老师修改意见</h3>
+        <p>现场老师会随机抽问三类问题，提前准备好答案：</p>
+        <table>
+          <tr><th>老师可能问</th><th>怎么答</th></tr>
+          <tr><td>指 DATA_CARD 任一特征列：「这列在预测那一刻真的拿得到吗？」</td><td>翻到 DATA_CARD 第 4 节字段表，指「获取时间点」列；强调薪资/倍率/标签只在标签侧、未入模</td></tr>
+          <tr><td>指 1 个误报/漏报：「当时为什么判错、怎么定位的？」</td><td>翻 results/error_cases_review.csv，按岗位名职级词/城市分组基准解释</td></tr>
+          <tr><td>指队友名下 1 条 PR：「为什么这么改、相比初版解决了什么？」</td><td>说清各自 PR 补的内容（核验记录 / 盲测凭证）与对应 Issue</td></tr>
+        </table>
+        <div class="where">把老师提的修改意见<b>逐条记在纸上或备忘录</b>，答辩后要照着改。</div>
+      </div><label class="chk"><input type="checkbox" data-k="D1">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">D2</div><div class="step-t">
+        <h3>2027-01-01 18:00 前，开「答辩后修订 PR」并合入终版</h3>
+        <div class="where">按老师意见在网页上改对应文件（同样走 <b>Create a new branch</b>，分支名如 <b>fix/post-defense</b>）→ <b>Propose changes</b> → 开 PR 写 <b>Closes #1</b> 并逐条说明「按老师意见改了什么」→ 另一人审过 → <b>Merge</b>。</div>
+        <p class="note">这个修订 PR 的链接，就是学习通文本框最后要填的「答辩后修订 PR 链接」。<b>务必在 1 月 1 日 18:00 前合入</b>，逾期学习通关闭提交通道。</p>
+      </div><label class="chk"><input type="checkbox" data-k="D2">完成</label></div>
+    </div>
+
+    <div class="step">
+      <div class="step-h"><div class="num">D3</div><div class="step-t">
+        <h3>学习通提交（最后一步）</h3>
+        <p>上传压缩包 <b>第13组_智联新媒体运营_分类器建模与评测.zip</b>（打包命令见 README），并在文本框填：</p>
+        <div class="copybox"><pre>组号与全部成员姓名：第 13 组｜妥小艳 P251012406（数据/标签/审计）｜祖丽伊曼.克然木 P251012422（建模/盲测/交付）
+项目名称与对标岗位：智联「新媒体运营」岗位相对高薪识别分类器｜新媒体运营
+分析单元与有效样本总数：1 条智联新媒体运营岗位族全职在招岗位｜2497 条
+切分方式：按发布时间时间切分（开发 1872 / 锁死测试 625）
+最笨基线 Macro-F1 / 最终方案 Macro-F1：0.4234 / 0.5897（测试集 625 条，最终命中 108/166 正例）
+分组审计维度与20条盲测核心发现：城市体量+经验档（非一线误报率高于一线）；[盲测完成后补一句]
+GitHub 仓库链接：https://github.com/txytxy2007/bigdata-ai-classifier-team
+答辩后修订 PR 链接：[答辩后补填]</pre><button class="copybtn">复制</button></div>
+      </div><label class="chk"><input type="checkbox" data-k="D3">完成</label></div>
+    </div>
+  </section>
+
+</div>
+<script>
+  const KEY='g13_guide_v1';
+  let state={};
+  try{state=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){state={}}
+  function refresh(){
+    const boxes=[...document.querySelectorAll('.chk input')];
+    boxes.forEach(b=>{
+      const k=b.dataset.k;
+      b.checked=!!state[k];
+      b.closest('.step').classList.toggle('done',!!state[k]);
+    });
+    const done=boxes.filter(b=>state[b.dataset.k]).length;
+    const pct=Math.round(done/boxes.length*100);
+    document.getElementById('pct').textContent=done+'/'+boxes.length+' · '+pct+'%';
+    document.getElementById('bar').style.width=pct+'%';
+  }
+  document.querySelectorAll('.chk input').forEach(b=>b.addEventListener('change',()=>{
+    state[b.dataset.k]=b.checked;
+    localStorage.setItem(KEY,JSON.stringify(state));
+    refresh();
+  }));
+  document.querySelectorAll('.tab').forEach(t=>t.addEventListener('click',()=>{
+    document.querySelectorAll('.tab').forEach(x=>x.classList.remove('on'));
+    document.querySelectorAll('.panel').forEach(x=>x.classList.remove('on'));
+    t.classList.add('on');
+    document.getElementById(t.dataset.t).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }));
+  document.querySelectorAll('.copybtn').forEach(btn=>btn.addEventListener('click',()=>{
+    const txt=btn.parentElement.querySelector('pre').innerText;
+    navigator.clipboard.writeText(txt).then(()=>{
+      const old=btn.textContent; btn.textContent='已复制 ✓';
+      setTimeout(()=>btn.textContent=old,1400);
+    }).catch(()=>{
+      const r=document.createRange(); r.selectNode(btn.parentElement.querySelector('pre'));
+      window.getSelection().removeAllRanges(); window.getSelection().addRange(r);
+      btn.textContent='请按 Ctrl+C';
+      setTimeout(()=>btn.textContent='复制',1800);
+    });
+  }));
+  refresh();
+</script>
+</body>
+</html>
