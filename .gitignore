@@ -1,0 +1,13 @@
+# 打包产物（提交时单独打包，不入库）
+*.zip
+
+# 采集探测临时文件
+data/_probe.jsonl
+
+# Python 缓存
+__pycache__/
+*.py[cod]
+
+# 系统文件
+.DS_Store
+Thumbs.db
