@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第 13 组 · 两人怎么独立完成</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#ffffff; --line:#e3e6eb; --ink:#1f2329; --muted:#646a73;
+    --blue:#1f6feb; --blue-soft:#eaf2ff; --green:#1a7f37; --green-soft:#e6f6ea;
+    --amber:#9a6700; --amber-soft:#fff4d6; --red:#cf222e; --red-soft:#ffebe9;
+    --purple:#8250df; --purple-soft:#f3eaff;
+    --shadow:0 1px 3px rgba(16,24,40,.06);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.75 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif}
+  .wrap{max-width:1000px;margin:0 auto;padding:26px 18px 80px}
+  h1{font-size:23px;margin:0 0 6px}
+  h2{font-size:18px;margin:0 0 4px}
+  h3{font-size:16px;margin:0 0 6px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .hero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;box-shadow:var(--shadow);margin-bottom:18px}
+  .badges{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .badge{font-size:13px;padding:4px 11px;border-radius:999px;background:var(--blue-soft);color:var(--blue);border:1px solid #cfe0ff}
+  .badge.g{background:var(--green-soft);color:var(--green);border-color:#bfe6c8}
+  .badge.a{background:var(--amber-soft);color:var(--amber);border-color:#f3dfa0}
+  .badge.p{background:var(--purple-soft);color:var(--purple);border-color:#e0ccff}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:17px 20px;margin-bottom:14px;box-shadow:var(--shadow)}
+  .copybox{position:relative;background:#f6f8fa;border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:8px 0}
+  .copybox pre{margin:0;white-space:pre-wrap;word-break:break-all;font:13px/1.6 "Consolas","Microsoft YaHei",monospace;color:#24292f}
+  .copybtn{position:absolute;top:7px;right:7px;border:1px solid var(--line);background:#fff;color:var(--blue);font-size:12px;padding:3px 9px;border-radius:6px;cursor:pointer}
+  .copybtn:hover{background:var(--blue-soft)}
+  .tip{font-size:13px;color:var(--amber);background:var(--amber-soft);border-radius:8px;padding:8px 12px;margin-top:10px}
+  .warn{font-size:13px;color:var(--red);background:var(--red-soft);border-radius:8px;padding:8px 12px;margin-top:10px}
+  .callout{background:var(--green-soft);border:1px solid #bfe6c8;color:#116329;border-radius:10px;padding:12px 15px;font-size:14px;margin:12px 0}
+  .note{font-size:13px;color:var(--muted);margin-top:8px}
+  a{color:var(--blue);text-decoration:none}
+  a:hover{text-decoration:underline}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0}
+  th,td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+  th{background:#f7f9fc;font-weight:600}
+  code{background:#f0f2f5;padding:1px 5px;border-radius:4px;font:12.5px "Consolas",monospace;color:#b3234c}
+  .two{display:flex;gap:14px;flex-wrap:wrap}
+  .two>.col{flex:1;min-width:280px;border:1px solid var(--line);border-radius:10px;padding:13px 15px}
+  .col.a{background:#f3f8ff;border-color:#cfe0ff}
+  .col.b{background:#fbf7ff;border-color:#e0ccff}
+  .col h3{margin:0 0 6px}
+  .tagA{display:inline-block;background:var(--blue);color:#fff;font-size:12px;padding:1px 9px;border-radius:999px;margin-right:6px}
+  .tagB{display:inline-block;background:var(--purple);color:#fff;font-size:12px;padding:1px 9px;border-radius:999px;margin-right:6px}
+  .rule{display:flex;gap:10px;align-items:flex-start;margin:9px 0}
+  .rule .rn{flex:none;width:26px;height:26px;border-radius:7px;background:var(--red-soft);color:var(--red);font-weight:700;display:flex;align-items:center;justify-content:center}
+  .rule .rt{flex:1}
+  .flow{background:#f7f9fc;border-left:3px solid var(--blue);padding:9px 13px;border-radius:0 8px 8px 0;margin:10px 0;font-size:14px}
+  .flow b{color:var(--blue)}
+  .faq dt{font-weight:600;margin-top:10px;color:var(--ink)}
+  .faq dd{margin:2px 0 0;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <h1>第 13 组 · 我们两个人怎么「独立完成」</h1>
+    <p class="sub">妥小艳（<code>txytxy2007</code>）＋ 祖丽伊曼（<code>yiman7711</code>）· 核心就一句：<b>盲判时各做各的、互不看；GitHub 上各登各的号、不代签；最后只把两份真实凭证一起归档。</b></p>
+    <div class="badges">
+      <span class="badge">盲测：两人各判一遍 20 条</span>
+      <span class="badge g">独立 = 不看对方 / 不偷看答案 / 不商量</span>
+      <span class="badge a">汇总脚本只认 1 份 filled.csv</span>
+      <span class="badge p">协作：各建分支 · 各开 PR · 互审</span>
+    </div>
+  </div>
+
+  <div class="callout">
+    <b>先解开最大的疑惑：</b>「两人独立」<b>不是</b>把 20 条拆成一人 10 条，而是<b>两个人都各自把 20 条完整判一遍</b>、各自计时、互不看对方结果。这样才有「两个人独立盲判」的证据；而汇总脚本只读一份 <code>blind_test_20_filled.csv</code>，所以最终用其中<b>一个人真实独立完成的整份</b>作主表，<b>另一份作为独立对照凭证一并归档</b>——绝不把两份拼凑或取平均造假。
+  </div>
+
+  <!-- 独立 vs 合起来 -->
+  <div class="card">
+    <h2>一张表分清：哪些必须「各做各的」，哪些最后「合起来」</h2>
+    <table>
+      <tr><th style="width:180px">环节</th><th style="width:110px">方式</th><th>具体怎么做</th></tr>
+      <tr><td>20 条纯人工盲判</td><td><b style="color:var(--red)">各自独立</b></td><td>两人各自拿一份空白表，遮住第 10、16 列，各自看 JD 判 0/1、各自秒表计时，<b>期间不交流、不看对方屏幕</b></td></tr>
+      <tr><td>看模型建议重判</td><td><b style="color:var(--red)">各自独立</b></td><td>各自揭开第 10 列、各自重判、各自计时，仍不商量</td></tr>
+      <tr><td>计时截图 / 原始凭证</td><td><b style="color:var(--red)">各自独立</b></td><td>各自保留自己的秒表截图和填好的打分表，分别命名，都进 <code>results/blind_evidence/</code></td></tr>
+      <tr><td>揭晓答案、找盲信/纠偏</td><td><b style="color:var(--amber)">可一起对</b></td><td>两份都判完后，再一起揭开第 16 列，对比两人结果、各写 ≥1 例说明</td></tr>
+      <tr><td>主表 filled.csv</td><td><b style="color:var(--blue)">选 1 份真实整份</b></td><td>选成员 B 真实独立完成的那一整份另存为 <code>blind_test_20_filled.csv</code>，供脚本汇总；<b>不改数、不拼凑</b></td></tr>
+      <tr><td>GitHub 提交 / PR</td><td><b style="color:var(--red)">各自独立</b></td><td>各自登录自己账号、各自建分支、各自 commit、各自开 PR，绝不代签</td></tr>
+      <tr><td>互审对方 PR</td><td><b style="color:var(--purple)">交叉完成</b></td><td>A 审 B 的 PR、B 审 A 的 PR，每人 ≥1 条实质意见</td></tr>
+    </table>
+  </div>
+
+  <!-- 独立性 4 条铁律 -->
+  <div class="card">
+    <h2>盲判阶段的 4 条「独立」铁律（违反就算作废）</h2>
+    <div class="rule"><div class="rn">1</div><div class="rt"><b>不拆题</b>：每人都要判满 20 条，不是一人 10 条。两人各拿一份完整的 <code>blind_test_20_凭证表.xlsx</code> 副本。</div></div>
+    <div class="rule"><div class="rn">2</div><div class="rt"><b>不偷看</b>：阶段一遮住第 10 列「模型建议」和第 16 列「标准答案」，只看第 1–9 列公开字段。</div></div>
+    <div class="rule"><div class="rn">3</div><div class="rt"><b>不商量</b>：判的时候各坐各的 / 各在各的时间判，不讨论「你觉得这条算高薪吗」，各自凭 JD 独立下判断。</div></div>
+    <div class="rule"><div class="rn">4</div><div class="rt"><b>各自计时</b>：各自用手机秒表逐条记秒数、各自截图留证，不共用一份耗时，更不事后编。</div></div>
+  </div>
+
+  <!-- 两人各做一遍 -->
+  <div class="card">
+    <h2>两人各做一遍：具体怎么操作</h2>
+    <div class="two">
+      <div class="col a">
+        <h3><span class="tagA">成员 A</span>妥小艳（txytxy2007）</h3>
+        <p>下载一份 <code>blind_test_20_凭证表.xlsx</code> 副本，自己独立把 20 条判完：</p>
+        <ul>
+          <li>遮住第 10、16 列 → 填第 11 列（0/1）＋第 12 列（秒数）</li>
+          <li>揭开第 10 列 → 填第 13 列（0/1）＋第 14 列（秒数）</li>
+          <li>揭开第 16 列 → 第 15 列写清 ≥1 例盲信/纠偏</li>
+          <li>秒表截图 + 打分表命名为 <code>blind_test_20_A_妥小艳.xlsx</code>（或 .csv）</li>
+        </ul>
+        <p class="note">这份是她的<b>独立盲判原始凭证</b>，放进 <code>results/blind_evidence/</code>。</p>
+      </div>
+      <div class="col b">
+        <h3><span class="tagB">成员 B</span>祖丽伊曼（yiman7711）</h3>
+        <p>同样下载一份空白副本，<b>不看 A 的结果</b>，自己独立把 20 条判完：</p>
+        <ul>
+          <li>遮住第 10、16 列 → 填第 11 列（0/1）＋第 12 列（秒数）</li>
+          <li>揭开第 10 列 → 填第 13 列（0/1）＋第 14 列（秒数）</li>
+          <li>揭开第 16 列 → 第 15 列写清 ≥1 例盲信/纠偏</li>
+          <li>秒表截图 + 打分表命名为 <code>blind_test_20_B_祖丽伊曼.xlsx</code>（或 .csv）</li>
+        </ul>
+        <p class="note">她负责把<b>自己这份真实整份</b>另存为 <code>results/blind_test_20_filled.csv</code>（CSV UTF-8），供脚本汇总。</p>
+      </div>
+    </div>
+    <div class="flow"><b>可以这样并行：</b>两人约好同一时段，各自打开自己的副本、各自计时，全程不交流；判完后再约一起对答案、比差异。也可以各判各的、事后各自上传，不必同时在线。</div>
+  </div>
+
+  <!-- 两份怎么归档 -->
+  <div class="card">
+    <h2>两份独立结果怎么归档（关键：不拼凑、不造假）</h2>
+    <table>
+      <tr><th>文件</th><th>放哪</th><th>作用</th></tr>
+      <tr><td><code>blind_test_20_A_妥小艳.xlsx</code></td><td><code>results/blind_evidence/</code></td><td>A 独立盲判原始凭证（含她的计时截图）</td></tr>
+      <tr><td><code>blind_test_20_B_祖丽伊曼.xlsx</code></td><td><code>results/blind_evidence/</code></td><td>B 独立盲判原始凭证（含她的计时截图）</td></tr>
+      <tr><td><code>blind_test_20_filled.csv</code></td><td><code>results/</code></td><td><b>汇总脚本只读这一份</b>：直接用 B 真实独立完成的那一整份（CSV UTF-8），<b>原样另存、不改任何数字</b></td></tr>
+    </table>
+    <p class="note">这样既满足「2 人各自独立盲判」有双份凭证可查，又满足脚本只看一份 filled.csv 自动算准确率/耗时/盲信纠偏案例。答辩时还能说明「两人独立盲判的一致性」，反而更加分。</p>
+    <div class="tip">⚠️ <b>千万别做</b>：把 A 和 B 的答案取多数投票、平均耗时，或编一份「两人共同结论」塞进 filled.csv —— 那不是任何一个人的真实独立结果，属于伪造。</div>
+  </div>
+
+  <!-- GitHub 层面独立 -->
+  <div class="card">
+    <h2>GitHub 上怎么「各自独立」完成（不代签）</h2>
+    <table>
+      <tr><th style="width:150px">动作</th><th>成员 A 妥小艳</th><th>成员 B 祖丽伊曼</th></tr>
+      <tr><td>登录账号</td><td><code>txytxy2007</code></td><td><code>yiman7711</code></td></tr>
+      <tr><td>认领 Issue</td><td>#2 #3（数据/标签/审计）</td><td>#4 #5（建模/盲测/交付）</td></tr>
+      <tr><td>建自己的分支</td><td><code>feat/data-spotcheck</code><br>（PR #6 已完成 ✅）</td><td><code>feat/model-blindtest</code></td></tr>
+      <tr><td>改 / 传哪些文件</td><td><code>results/data_spot_check.md</code> 等<br>（已合并 ✅）</td><td><code>blind_test_20_filled.csv</code>、两份独立打分表、计时截图、<code>MODEL_CARD.md</code></td></tr>
+      <tr><td>开 PR 正文</td><td>已开 PR #6 ✅（写 <code>Closes #2</code>）</td><td>点 <code>New pull request</code>，正文写 <code>Closes #4 #5</code></td></tr>
+      <tr><td>互审（交叉）</td><td>去 B 的 PR 留 ≥1 条实质意见</td><td>去 A 的 PR #6（已合并，可在历史评论补）或本次 B 的 PR 由 A 审</td></tr>
+    </table>
+    <div class="callout">✅ <b>好消息：</b>妥小艳已经用自己账号建分支、提交、开 PR #6 并合并，A 名下的「真实提交 + PR」已达成。现在只剩：B 上传盲测凭证开 PR + 两人互审各留 1 条实质意见 + 答辩后修订 PR。</div>
+  </div>
+
+  <!-- 常见疑问 -->
+  <div class="card faq">
+    <h2>她俩最常问的 4 个问题</h2>
+    <dl>
+      <dt>Q1：是不是一个人判一半、一人判一半？</dt>
+      <dd>不是。是<b>两人都各自完整判 20 条</b>，「独立」才有意义。拆开判就无法比较两人一致性，也不符合「2 名组员独立盲判」。</dd>
+      <dt>Q2：两份结果不一样怎么办？</dt>
+      <dd><b>正常，不用改。</b>独立盲判本来就可能不一致，这正是要记录的真实差异。<code>filled.csv</code> 原样用 B 那份，差异可在答辩或报告里作为「人工判断存在波动」的真实发现来说明，不必强行统一。</dd>
+      <dt>Q3：两份都要填进 filled.csv 吗？</dt>
+      <dd>不要。脚本只认一份，<code>filled.csv</code> = B 的完整那一整份；A 的那份放 <code>blind_evidence/</code> 当原始凭证。</dd>
+      <dt>Q4：能不能一起商量着判，快一点？</dt>
+      <dd>不能。商量过就不是「独立盲判」，属于弄虚作假，25 分里这一项会丢，也踩「严禁伪造」红线。各自花十来分钟独立判，完全来得及。</dd>
+    </dl>
+  </div>
+
+  <div class="card">
+    <h2>红线再强调一遍</h2>
+    <div class="warn">① 耗时、判断、理由必须两个真人各自真实完成，绝不编造、绝不抄第 16 列答案、绝不互相商量；② 谁的提交/PR 就谁自己登录自己账号点，不代签；③ 两份原始打分表 + 各自秒表截图都要进 <code>results/blind_evidence/</code> 可核验。</div>
+  </div>
+
+  <p class="note" style="text-align:center;margin-top:24px">第 13 组 · 妥小艳 &amp; 祖丽伊曼 · 哪一步卡住把截图发我，陪你俩一起过</p>
+
+</div>
+<script>
+document.querySelectorAll('.copybtn').forEach(function(b){
+  b.addEventListener('click',function(){
+    var t=b.parentElement.querySelector('pre').innerText;
+    navigator.clipboard.writeText(t).then(function(){
+      var o=b.textContent; b.textContent='已复制';
+      setTimeout(function(){b.textContent=o;},1500);
+    });
+  });
+});
+</script>
+</body>
+</html>
