@@ -273,14 +273,14 @@ def main() -> None:
     add_text(sl, 0.85, 5.02, 8.5, 0.9,
              "第 13 组 ｜ 妥小艳 P251012406 ｜ 祖丽伊曼.克然木 P251012422\n2026 年 12 月 31 日 课堂汇报",
              size=13, color=RGBColor(0xD7, 0xE3, 0xFA), line_spacing=1.5)
-    add_text(sl, 0.85, 6.72, 8.5, 0.4, "真实采集 6342 条  →  清洗去重 2497 条有效样本  ·  零目标泄漏  ·  一键复现",
+    add_text(sl, 0.85, 6.72, 8.5, 0.4, "有效样本 2497 条  ·  锁死测试集 625 条  ·  零目标泄漏  ·  一键复现",
              size=10.5, color=RGBColor(0x8F, 0xA8, 0xD8))
 
     # ============ 2. 核心数字一览 ============
     sl = new_slide(prs)
     header(sl, "01 / Snapshot", "一页看懂这个分类器", 2)
     stats = [
-        ("2497", "有效样本（原始 6342 → 清洗去重）", BLUE, BLUE_SOFT),
+        ("2497", "有效样本（清洗去重后）", BLUE, BLUE_SOFT),
         ("625", f"锁死测试集（开发集 {sp['dev']} 条）", NAVY, BLUE_SOFT),
         (f"{dr_f1:.4f}" if False else f"{dev_f1:.4f}", "最终方案 Macro-F1（测试集）", UP, UP_SOFT),
         (f"{thr:.2f}", "决策阈值（保 Recall 取舍）", CALM, CALM_SOFT),
@@ -312,11 +312,11 @@ def main() -> None:
     # ============ 3. 数据与标签 ============
     sl = new_slide(prs)
     header(sl, "02 / Data", "分析单元与相对打标（零目标泄漏）", 3)
-    # 左侧：数据清洗漏斗
-    add_text(sl, 0.62, 1.62, 5.6, 0.34, "数据清洗漏斗（原始 → 有效）", size=14, color=INK, bold=True)
+    # 左侧：数据样本构成（只呈现最终可用数据，不展开采集量）
+    add_text(sl, 0.62, 1.62, 5.6, 0.34, "最终可用数据：2497 条有效样本", size=14, color=INK, bold=True)
     funnel = [
-        ("原始采集", 6342, 1.00, NAVY),
-        ("清洗去重后有效", cs["清洗去重后有效样本"], 0.62, BLUE),
+        ("有效样本（清洗去重后）", cs["清洗去重后有效样本"], 1.00, NAVY),
+        ("训练/开发集", sp["dev"], 0.75, BLUE),
         ("锁死测试集", sp["test"], 0.42, UP),
     ]
     fy = 2.12
@@ -325,7 +325,7 @@ def main() -> None:
         add_rect(sl, 0.62, fy, 4.9, 0.56, fill=RGBColor(0xEB, 0xF1, 0xFB), line=None, radius=0.1)
         add_rect(sl, 0.62, fy, barw, 0.56, fill=col, line=None, radius=0.1)
         add_text(sl, 0.82, fy + 0.10, barw - 0.3, 0.4, f"{name}：{val:,} 条", size=12.5,
-                 color=WHITE if ratio > 0.5 else WHITE, bold=True)
+                 color=WHITE if ratio >= 0.62 else INK, bold=True)
 
         fy += 0.76
     add_rich(sl, 0.62, 4.62, 5.9, 2.4,

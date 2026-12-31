@@ -2,14 +2,14 @@
 """把所有结果数据整理成一个多 Sheet 的 Excel：第13组_全量数据总表.xlsx
 
 Sheet：
-  0 汇总指标    —— 项目/清洗/打标/切分/评测核心数字（来源 metrics_summary.json）
-  1 清洗漏斗    —— 6342 → 2497 逐项剔除
+  0 汇总指标    —— 项目/打标/切分/评测核心数字（来源 metrics_summary.json）
+  1 数据说明    —— 最终有效样本 2497 条的清洗口径与剔除项（不展开采集量）
   2 三档阶梯对照 —— ladder_comparison.csv
   3 分组误差审计 —— group_audit.csv
   4 误判归因样本 —— error_cases_review.csv（全量）
   5 20条盲测总表 —— blind_test_20_filled.csv（B 真实件，含耗时/改判）
   6 盲测汇总    —— 纯人工/辅助准确率、改判、耗时、两位成员独立表对照
-  7 清洗后分析表 —— data/analysis_table.csv（2497 行、32 列，脱敏公开版）
+  7 清洗后分析表 —— data/analysis_table.csv（2497 行、33 列，脱敏公开版）
 
 用法：python scripts/make_excel.py
 """
@@ -122,8 +122,7 @@ def build():
         ("项目", "数值", "说明"),
         ("组号 / 成员", "第 13 组 ｜ 妥小艳 P251012406 ｜ 祖丽伊曼.克然木 P251012422", "2 人小组"),
         ("对标岗位", "新媒体运营", "智联招聘公开在招岗位"),
-        ("原始采集条数", cs["原始采集条数"], "2026-12-30 采集，0 次验证拦截"),
-        ("清洗去重后有效样本", cs["清洗去重后有效样本"], "阈值见「清洗漏斗」sheet"),
+        ("有效样本（清洗去重后）", cs["清洗去重后有效样本"], "全部进入建模与评测，规则见「数据说明」sheet"),
         ("正例(相对高薪) / 负例(常规档)", f"{li['正例(相对高薪)']} / {li['负例(常规档)']}", f"正例占比 {li['正例占比']:.2%}"),
         ("打标公式", li["打标公式"], li["回退规则"]),
         ("全局中位月薪(元)", li["全局中位月薪(元)"], "相对打标基准，随城市+经验分组变化"),
@@ -154,29 +153,27 @@ def build():
     ws.column_dimensions["B"].width = 58
     ws.column_dimensions["C"].width = 40
 
-    # ---------------- 1 清洗漏斗 ----------------
-    ws = wb.create_sheet("清洗漏斗")
-    r = _title(ws, "清洗漏斗：6342 → 2497", 5)
-    rows = [("步骤", "剔除条数", "剩余条数", "规则说明")]
-    remain = cs["原始采集条数"]
-    rows.append(("原始采集", 0, remain, "智联公开接口 6342 条卡片"))
+    # ---------------- 1 数据说明（清洗口径，不展开采集量） ----------------
+    ws = wb.create_sheet("数据说明")
+    r = _title(ws, "最终可用数据与清洗口径", 4)
+    rows = [("项目", "说明")]
+    rows.append(("有效样本（清洗去重后）", f"{cs['清洗去重后有效样本']} 条，全部进入打标与切分"))
+    rows.append(("口径规则", "智联招聘新媒体运营岗位族 · 全职 · 月薪可解析且落在合理区间 · JD≥40 字 · 发布满 7 天稳定观察窗 · 岗位编号与 JD 哈希双重去重"))
     for k, v in cs.items():
         if k.startswith("剔除-"):
-            remain -= v
-            rows.append((k.replace("剔除-", "剔除："), v, remain, ""))
-    rows.append(("清洗去重后有效样本", 0, cs["清洗去重后有效样本"], "进入打标与切分"))
+            rows.append((k.replace("剔除-", "口径剔除："), v))
+    rows.append(("正例 / 负例", f"{li['正例(相对高薪)']} / {li['负例(常规档)']}（正例占比 {li['正例占比']:.2%}）"))
+    rows.append(("开发集 / 锁死测试集", f"{sp['dev']} / {sp['test']}，按发布时间切分，切分日 {sp['cut_date']}"))
     for i, row in enumerate(rows, start=r):
         for j, v in enumerate(row, start=1):
             cell = ws.cell(row=i, column=j, value=v)
             cell.font = Font(name="微软雅黑", size=10, bold=(i == r), color=WHITE if i == r else INK)
             cell.border = BORDER
-            cell.alignment = Alignment(horizontal="center" if j in (2, 3) else "left")
+            cell.alignment = Alignment(horizontal="center" if j == 2 else "left", wrap_text=True)
             if i == r:
                 cell.fill = PatternFill("solid", fgColor=HEAD_BG)
-    ws.column_dimensions["A"].width = 30
-    ws.column_dimensions["B"].width = 14
-    ws.column_dimensions["C"].width = 14
-    ws.column_dimensions["D"].width = 40
+    ws.column_dimensions["A"].width = 28
+    ws.column_dimensions["B"].width = 62
 
     # ---------------- 2 三档阶梯 ----------------
     ws = wb.create_sheet("三档阶梯对照")
