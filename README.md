@@ -25,6 +25,7 @@ C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/collec
 C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_charts.py
 C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_deliverables.py
 C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_portfolio.py
+C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_ppt.py
 ```
 
 单条岗位预测演示（进阶加分项）：
@@ -34,6 +35,8 @@ C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/predic
 ```
 
 公开作品集页面：`portfolio.html`（单文件静态网页，双击即可打开，含真实图表与 20 条匿名样本交互演示，可作为选做演示链接）。
+
+网页版分类器：双击 `启动网页版分类器.bat`（后台起本地服务 `scripts/web_app.py`，只监听 127.0.0.1，不会上传任何数据），浏览器打开 `http://127.0.0.1:8765` 即可在表单里填岗位名/经验/城市/JD 做单条预测。
 
 ---
 
@@ -57,35 +60,41 @@ C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/predic
 
 ```
 assignment-classifier/
-├── DATA_CARD.md                 # 数据集说明卡（字段时间点/防泄漏核心表）
-├── MODEL_CARD.md                # 模型说明卡（三档对照/审计/盲测/边界）
+├── DATA_CARD.md / MODEL_CARD.md # 数据集说明卡 + 模型说明卡（研究包）
 ├── README.md                    # 本文件（一键复现命令）
-├── DATA_CARD.md / MODEL_CARD.md # 研究包与模型说明卡
 ├── REFORMS自查清单-已勾选.md     # 10 项提交前自查佐证
+├── COLLABORATION.md             # 小组协作分工与流程说明
 ├── portfolio.html               # 公开作品集静态网页（选做演示）
 ├── 评测与审计报告.pdf            # 提交内容 2
 ├── 12月31日汇报演示文稿.pptx     # 提交内容 3
+├── 分类器网页版.html             # 网页版分类器前端（配合 启动网页版分类器.bat）
+├── 启动网页版分类器.bat          # 启动本地网页服务
+├── 双击运行分类器.bat            # 命令行版启动器
+├── 第13组_智联新媒体运营_分类器建模与评测.zip  # 提交压缩包
 ├── scripts/
 │   ├── collect_zhilian.py       # 智联公开岗位采集（可复现）
 │   ├── run_eval.py              # 一键评测主脚本
-│   ├── predict.py               # 单条岗位预测演示
+│   ├── predict.py               # 单条岗位预测演示（命令行）
+│   ├── web_app.py               # 本地网页版分类器服务（127.0.0.1）
 │   ├── make_charts.py           # 评测图表生成
 │   ├── make_deliverables.py     # 报告/PPT/盲测凭证生成
 │   ├── make_portfolio.py        # 作品集网页生成
+│   ├── make_ppt.py              # 汇报 PPT 视觉化生成（读取真实指标）
 │   └── pack_submission.py       # 提交包打包
 ├── data/
 │   ├── zhilian_raw.jsonl        # 原始采集（含公开溯源链接，无个人隐私）
-│   ├── analysis_table.csv       # 脱敏后的分析表（公开版）
-│   └── collect.log              # 采集日志
+│   └── analysis_table.csv       # 脱敏后的分析表（公开版）
 └── results/
     ├── metrics_summary.json     # 全量核心指标（报告数字来源）
     ├── ladder_comparison.csv    # 三档对照
     ├── group_audit.csv          # 分组误差审计
     ├── error_cases_review.csv   # 误判归因（含具体条数与溯源）
+    ├── data_spot_check.md       # 数据抽检记录
     ├── blind_test_20_template.csv    # 20条匿名盲测样本
+    ├── blind_test_20_filled.csv      # 2 人填写后的盲测结果
     ├── blind_test_20_凭证表.xlsx     # 真人盲测填写凭证（含计时栏）
     ├── figures/                 # 三张评测可视化图
-    └── blind_evidence/          # [待补] 计时截图/表单原始凭证
+    └── blind_evidence/          # 计时截图/表单原始凭证（A/B 各 2 张 + 两份打分表）
 ```
 
 ---
