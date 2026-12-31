@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第13组 · 智联「新媒体运营」相对高薪分类器</title>
+<style>
+  :root{
+    --bg:#f5f7fb; --card:#ffffff; --ink:#1f2937; --sub:#6b7280;
+    --line:#e5e9f2; --brand:#2563eb; --brand-soft:#eff6ff;
+    --up:#dc2626; --up-soft:#fef2f2; --calm:#059669; --calm-soft:#ecfdf5;
+    --warn:#b45309; --warn-soft:#fffbeb; --shadow:0 6px 24px rgba(37,99,235,.07);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif;
+    line-height:1.6}
+  .wrap{max-width:1080px;margin:0 auto;padding:32px 20px 60px}
+  header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+  .title h1{margin:0;font-size:24px;letter-spacing:.3px}
+  .title p{margin:6px 0 0;color:var(--sub);font-size:14px}
+  .badge{background:var(--brand-soft);color:var(--brand);border:1px solid #dbeafe;
+    padding:6px 12px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+  .grid{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:start}
+  @media(max-width:860px){.grid{grid-template-columns:1fr}}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:16px;
+    padding:22px 24px;box-shadow:var(--shadow)}
+  .card h2{margin:0 0 4px;font-size:16px}
+  .card .hint{margin:0 0 18px;color:var(--sub);font-size:13px}
+  .demo{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .btn{border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:10px;
+    padding:9px 14px;font-size:13px;font-weight:600;cursor:pointer;transition:.15s}
+  .btn:hover{border-color:var(--brand);color:var(--brand)}
+  .btn.hi{border-color:#fecaca;background:var(--up-soft);color:var(--up)}
+  .btn.lo{border-color:#a7f3d0;background:var(--calm-soft);color:var(--calm)}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px}
+  @media(max-width:520px){.row{grid-template-columns:1fr}}
+  .field{display:flex;flex-direction:column;gap:5px}
+  .field.full{grid-column:1 / -1}
+  label{font-size:13px;font-weight:600;color:#374151}
+  input,select,textarea{width:100%;border:1px solid var(--line);border-radius:9px;
+    padding:9px 11px;font-size:14px;color:var(--ink);background:#fff;font-family:inherit;transition:.15s}
+  input:focus,select:focus,textarea:focus{outline:none;border-color:var(--brand);box-shadow:0 0 0 3px rgba(37,99,235,.12)}
+  textarea{resize:vertical;min-height:130px}
+  .primary{width:100%;background:var(--brand);color:#fff;border:none;border-radius:11px;
+    padding:13px;font-size:15px;font-weight:700;cursor:pointer;margin-top:4px;transition:.15s}
+  .primary:hover{background:#1d4ed8}
+  .primary:disabled{opacity:.6;cursor:wait}
+  .result-empty{color:var(--sub);font-size:13px;text-align:center;padding:40px 10px}
+  .result{display:none}
+  .verdict{display:inline-block;padding:6px 14px;border-radius:999px;font-size:14px;font-weight:700}
+  .verdict.hi{background:var(--up-soft);color:var(--up);border:1px solid #fecaca}
+  .verdict.lo{background:var(--calm-soft);color:var(--calm);border:1px solid #a7f3d0}
+  .prob-num{font-size:44px;font-weight:800;line-height:1.1;margin:14px 0 2px}
+  .prob-num.hi{color:var(--up)} .prob-num.lo{color:var(--calm)}
+  .bar{position:relative;height:14px;background:#edf1f7;border-radius:99px;margin:16px 0 6px;overflow:visible}
+  .bar-fill{height:100%;border-radius:99px;transition:width .5s ease}
+  .bar-fill.hi{background:linear-gradient(90deg,#f87171,#dc2626)}
+  .bar-fill.lo{background:linear-gradient(90deg,#34d399,#059669)}
+  .bar-thr{position:absolute;top:-5px;bottom:-5px;width:2px;background:#111827}
+  .bar-thr::after{content:"阈值";position:absolute;top:-20px;left:50%;transform:translateX(-50%);
+    font-size:10px;color:#374151;white-space:nowrap;font-weight:600}
+  .bar-labels{display:flex;justify-content:space-between;font-size:11px;color:var(--sub)}
+  .meta{margin-top:16px;padding-top:14px;border-top:1px dashed var(--line);font-size:13px;color:#374151}
+  .meta div{margin:4px 0}
+  .note{margin-top:12px;background:var(--warn-soft);color:var(--warn);border:1px solid #fde68a;
+    border-radius:9px;padding:10px 12px;font-size:12px}
+  .disclaimer{margin-top:12px;font-size:12px;color:var(--sub)}
+  .ladder{margin-top:22px}
+  table{width:100%;border-collapse:collapse;font-size:13px}
+  th,td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line)}
+  th{color:var(--sub);font-weight:600;font-size:12px;background:#fafbfd}
+  td.num{text-align:right;font-variant-numeric:tabular-nums}
+  tr.final td{background:var(--brand-soft);font-weight:700;color:var(--brand)}
+  footer{margin-top:28px;color:var(--sub);font-size:12px;text-align:center;line-height:1.8}
+  .spin{display:inline-block;width:14px;height:14px;border:2px solid #fff;border-top-color:transparent;
+    border-radius:50%;animation:sp .7s linear infinite;vertical-align:-2px;margin-right:6px}
+  @keyframes sp{to{transform:rotate(360deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="title">
+      <h1>智联「新媒体运营」相对高薪分类器</h1>
+      <p>第 13 组 · 妥小艳 P251012406 ／ 祖丽伊曼.克然木 P251012422 · 输入岗位发布前公开字段，实时输出相对高薪概率</p>
+    </div>
+    <span class="badge">真实模型 · 本地运行</span>
+  </header>
+
+  <div class="grid">
+    <!-- 左：输入表单 -->
+    <section class="card">
+      <h2>填写岗位信息</h2>
+      <p class="hint">只填发布前就能看到的公开字段，不含薪资（藏起来防目标泄漏）。</p>
+
+      <div class="demo">
+        <button class="btn hi" id="fillHi" type="button">填入真实高薪示例（1.5-2.5万）</button>
+        <button class="btn lo" id="fillLo" type="button">填入真实常规示例（5000-7000元）</button>
+      </div>
+
+      <form id="form">
+        <div class="row">
+          <div class="field full">
+            <label for="title">岗位名称 *</label>
+            <input id="title" name="title" required placeholder="如：新媒体运营经理">
+          </div>
+          <div class="field">
+            <label for="education">学历</label>
+            <select id="education" name="education">
+              <option>不限</option><option>大专</option><option selected>本科</option>
+              <option>硕士</option><option>博士</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="exp">工作经验</label>
+            <select id="exp" name="exp">
+              <option>经验不限</option><option>在校/应届</option><option>1年以内</option>
+              <option>1-3年</option><option selected>3-5年</option><option>5-10年</option><option>10年以上</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="city">工作城市</label>
+            <input id="city" name="city" list="cities" value="北京" placeholder="如：北京">
+            <datalist id="cities">
+              <option>北京</option><option>上海</option><option>广州</option><option>深圳</option>
+              <option>成都</option><option>杭州</option><option>武汉</option><option>西安</option>
+              <option>沈阳</option><option>南京</option><option>苏州</option><option>重庆</option>
+            </datalist>
+          </div>
+          <div class="field">
+            <label for="size">公司规模</label>
+            <select id="size" name="size">
+              <option>0-20人</option><option>20-99人</option><option selected>100-299人</option>
+              <option>300-499人</option><option>500-999人</option><option>1000-9999人</option><option>10000人以上</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="industry">行业</label>
+            <input id="industry" name="industry" value="广告/公关/营销" placeholder="如：广播/电视/影视">
+          </div>
+          <div class="field full">
+            <label for="property">公司性质</label>
+            <select id="property" name="property">
+              <option selected>民营</option><option>国企</option><option>外资</option>
+              <option>合资</option><option>事业单位</option><option>其他</option>
+            </select>
+          </div>
+          <div class="field full">
+            <label for="skills">技能标签（用 | 分隔）</label>
+            <input id="skills" name="skills" placeholder="如：短视频平台|小红书|抖音|内容运营">
+          </div>
+          <div class="field full">
+            <label for="jd">岗位职责 / 要求原文</label>
+            <textarea id="jd" name="jd" placeholder="粘贴岗位 JD 原文，越长信号越充分"></textarea>
+          </div>
+        </div>
+        <button class="primary" id="submitBtn" type="submit">开始预测</button>
+      </form>
+    </section>
+
+    <!-- 右：结果 -->
+    <section class="card">
+      <h2>预测结果</h2>
+      <p class="hint">调用你训练好的逻辑回归模型（上下文 + jieba TF-IDF 文本特征）。</p>
+      <div class="result-empty" id="empty">填好左侧表单，点「开始预测」<br>这里会显示相对高薪概率与复核提示</div>
+      <div class="result" id="result">
+        <span class="verdict" id="verdict">—</span>
+        <div class="prob-num" id="probNum">—</div>
+        <div style="font-size:12px;color:var(--sub)">模型输出「相对高薪」概率</div>
+        <div class="bar"><div class="bar-fill" id="barFill"></div><div class="bar-thr" id="barThr"></div></div>
+        <div class="bar-labels"><span>0%</span><span>100%</span></div>
+        <div class="meta" id="meta"></div>
+        <div class="note" id="audit" style="display:none"></div>
+        <div class="disclaimer">⚠️ 仅作投递前初筛信号，须人工复核公司背景与面试反馈；非真实薪资承诺。</div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 真实指标 -->
+  <section class="card ladder">
+    <h2>模型在锁死测试集上的真实表现</h2>
+    <p class="hint">按发布时间切分，近期 625 条测试集只评一次；薪资、标签、溯源链接严禁入模。</p>
+    <table>
+      <thead><tr><th>方案档位</th><th class="num">Precision</th><th class="num">Recall</th><th class="num">Macro-F1</th><th class="num">正例命中</th></tr></thead>
+      <tbody id="ladderBody"></tbody>
+    </table>
+  </section>
+
+  <footer>
+    数据源：智联招聘公开接口真实采集 6342 条 → 清洗去重 2497 条有效岗位 ｜ 零目标泄漏 · 时间切分 · 分组审计<br>
+    本页纯本地运行，所有计算在你自己电脑上完成，不联网、不上传任何数据。
+  </footer>
+</div>
+
+<script>
+const SAMPLES = {
+  hi: {
+    title:"新媒体运营经理", education:"本科", exp:"3-5年", city:"广州", size:"100-299人",
+    industry:"广播/电视/影视", property:"民营",
+    skills:"短视频平台|图文平台|小红书|抖音|快手|微信视频号|教育类|短视频运营|内容运营|产品运营",
+    jd:"岗位职责：\n1. 负责自有图书品牌抖店、视频小店、小红书店铺的运营管理；\n2. 店铺及账号数据优化，包括商品卡、短视频、图文、直播间等；\n3. 团队工作安排、考核、培训等；\n4. 其他与店铺运营和账号运营相关的工作。\n任职要求：\n1. 本科及以上学历，有抖店独立运营经验，及两年以上团队管理经验；\n2. 能够熟悉抖音、视频号、小红书等平台的运营规则。\n3. 学习能力强，思路清晰。",
+    truth:"真实薪资 1.5-2.5万（相对高薪档，标签=1）"
+  },
+  lo: {
+    title:"新媒体运营主管", education:"大专", exp:"1-3年", city:"武汉", size:"20-99人",
+    industry:"食品/饮料/酒水批发/零售/贸易", property:"民营",
+    skills:"短视频平台|抖音|快手|微信视频号|短视频运营|内容运营",
+    jd:"岗位内容：\n1. 按照公司的新媒体运营战略，负责品牌0-1社交媒体账号的日常管理和内容撰写；\n2. 根据公司营销计划，策划并执行各种类别的线上活动和推广；\n3. 追踪分析数据，不断优化社交媒体运营结果；\n4. 与其他部门合作，按需求完成其他任务。\n任职要求：\n1. 大专及以上学历，市场营销、新闻传媒或相关专业优先考虑；\n2. 具有2年以上新媒体运营相关经验，有成功案例者优先考虑；\n3. 熟悉社交媒体平台操作规则，具有优秀的文案撰写和编辑能力；\n4. 善于沟通、团队合作，工作细致认真，诚实可靠。",
+    truth:"真实薪资 5000-7000元（常规档，标签=0）"
+  }
+};
+let truthNow = "";
+
+function fill(s){
+  for(const k of ["title","education","exp","city","size","industry","property","skills","jd"]){
+    document.getElementById(k).value = s[k];
+  }
+  truthNow = s.truth;
+}
+document.getElementById("fillHi").onclick = ()=>fill(SAMPLES.hi);
+document.getElementById("fillLo").onclick = ()=>fill(SAMPLES.lo);
+
+const f = document.getElementById("form");
+f.onsubmit = async (e)=>{
+  e.preventDefault();
+  const btn = document.getElementById("submitBtn");
+  btn.disabled = true;
+  btn.innerHTML = '<span class="spin"></span>预测中...';
+  const params = {};
+  for(const k of ["title","education","exp","city","size","industry","property","skills","jd"]){
+    params[k] = document.getElementById(k).value;
+  }
+  try{
+    const r = await fetch("/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(params)});
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || "请求失败");
+    show(d);
+  }catch(err){
+    alert("预测失败：" + err.message + "\n请确认是通过「启动网页版分类器.bat」打开的页面。");
+  }finally{
+    btn.disabled = false;
+    btn.textContent = "开始预测";
+  }
+};
+
+function show(d){
+  document.getElementById("empty").style.display = "none";
+  document.getElementById("result").style.display = "block";
+  const isHi = d.verdict.includes("高薪");
+  const pct = (d.prob*100).toFixed(1);
+  const thr = (d.thr*100).toFixed(0);
+  const v = document.getElementById("verdict");
+  v.textContent = d.verdict; v.className = "verdict " + (isHi?"hi":"lo");
+  const pn = document.getElementById("probNum");
+  pn.textContent = pct + "%"; pn.className = "prob-num " + (isHi?"hi":"lo");
+  const bf = document.getElementById("barFill");
+  bf.style.width = pct + "%"; bf.className = "bar-fill " + (isHi?"hi":"lo");
+  document.getElementById("barThr").style.left = thr + "%";
+  document.getElementById("meta").innerHTML =
+    "<div>决策阈值：" + thr + "%（保 Recall，少漏真高薪）</div>" +
+    "<div>判定依据：概率 ≥ 阈值 → 相对高薪档</div>" +
+    "<div>城市体量：" + d.city_tier + "</div>" +
+    (truthNow ? "<div>对照：" + truthNow + "</div>" : "");
+  const a = document.getElementById("audit");
+  if(d.audit_note){ a.style.display="block"; a.textContent = "⚠️ 审计提示：" + d.audit_note; }
+  else a.style.display="none";
+}
+
+// 加载真实指标表
+fetch("/metrics").then(r=>r.json()).then(m=>{
+  const tb = document.getElementById("ladderBody");
+  tb.innerHTML = (m.ladder||[]).map((x,i)=>
+    "<tr class='"+(i===m.ladder.length-1?"final":"")+"'>" +
+    "<td>"+x["方案档位"]+"</td>" +
+    "<td class='num'>"+Number(x.precision).toFixed(3)+"</td>" +
+    "<td class='num'>"+Number(x.recall).toFixed(3)+"</td>" +
+    "<td class='num'>"+Number(x.macro_f1).toFixed(4)+"</td>" +
+    "<td class='num'>"+x["正例命中"]+"</td></tr>"
+  ).join("");
+}).catch(()=>{});
+</script>
+</body>
+</html>
