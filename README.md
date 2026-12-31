@@ -26,7 +26,14 @@ C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_c
 C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_deliverables.py
 C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_portfolio.py
 C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_ppt.py
+C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_excel.py
+C:\Users\30214\AppData\Local\Programs\Python\Python312\python.exe scripts/make_data_excel.py
 ```
+
+两张 Excel 的分工（都可直接双击打开）：
+
+- `第13组_最终数据_2497条.xlsx`：**最终有效数据表** —— 一行一条岗位，2497 行 × 33 列（岗位名、薪资、城市、经验、学历、JD 原文、相对标签等），另附「字段说明」sheet 解释每列角色（X 特征 / y 标签 / 溯源）。
+- `第13组_全量数据总表.xlsx`：**指标汇总表** —— 8 个 sheet 汇总清洗口径、三档阶梯、分组审计、误判归因、20 条盲测等。
 
 单条岗位预测演示（进阶加分项）：
 
@@ -67,6 +74,8 @@ assignment-classifier/
 ├── portfolio.html               # 公开作品集静态网页（选做演示）
 ├── 评测与审计报告.pdf            # 提交内容 2
 ├── 12月31日汇报演示文稿.pptx     # 提交内容 3
+├── 第13组_最终数据_2497条.xlsx   # 最终有效数据表：2497 行 × 33 列（一行一条岗位）
+├── 第13组_全量数据总表.xlsx      # 指标汇总表：8 个 sheet（清洗/阶梯/审计/盲测…）
 ├── 分类器网页版.html             # 网页版分类器前端（配合 启动网页版分类器.bat）
 ├── 启动网页版分类器.bat          # 启动本地网页服务
 ├── 双击运行分类器.bat            # 命令行版启动器
@@ -80,6 +89,8 @@ assignment-classifier/
 │   ├── make_deliverables.py     # 报告/PPT/盲测凭证生成
 │   ├── make_portfolio.py        # 作品集网页生成
 │   ├── make_ppt.py              # 汇报 PPT 视觉化生成（读取真实指标）
+│   ├── make_excel.py            # 生成 第13组_全量数据总表.xlsx（指标汇总）
+│   ├── make_data_excel.py       # 生成 第13组_最终数据_2497条.xlsx（有效数据表）
 │   └── pack_submission.py       # 提交包打包
 ├── data/
 │   ├── zhilian_raw.jsonl        # 原始采集（含公开溯源链接，无个人隐私）
